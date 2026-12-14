@@ -44,6 +44,25 @@ if (!S.nav.length) S.nav = [{ label: '首頁', url: '/' }, { label: '文章', ur
 S.login_label = S.login_label || '登入管理';
 S.hero = S.hero || {};
 
+/* 網站上實際存在的路徑，用來自動修正選單網址的大小寫與結尾斜線 */
+var ROUTES = ['/', '/articles/', '/orbit/', '/admin/'];
+function pageFiles() {
+  var dir = path.join(ROOT, 'pages');
+  if (!fs.existsSync(dir)) return [];
+  return fs.readdirSync(dir).filter(function (f) { return /\.md$/i.test(f); });
+}
+pageFiles().forEach(function (f) { var s = slugOf(f); if (s) ROUTES.push('/' + s + '/'); });
+function fixUrl(u) {
+  u = String(u || '').trim();
+  if (!/^\/(?!\/)/.test(u)) return u;
+  var hash = '', i = u.indexOf('#');
+  if (i >= 0) { hash = u.slice(i); u = u.slice(0, i); }
+  var p = u.toLowerCase();
+  if (!/\.[a-z0-9]+$/.test(p) && p.slice(-1) !== '/') p += '/';
+  return (ROUTES.indexOf(p) >= 0 || p.indexOf('/posts/') === 0 ? p : u) + hash;
+}
+S.nav.forEach(function (n) { n.url = fixUrl(n.url); });
+
 /* ---------- 版面 ---------- */
 function logo() {
   return '<a class="logo" href="/" aria-label="' + esc(S.name) + ' 首頁"><span class="logo-mark"><i></i></span><b>' + esc(S.brand) + '</b><small>' + esc(S.brand_sub) + '</small></a>';
@@ -140,7 +159,7 @@ function card(p) {
 /* ---------- 首頁 ---------- */
 function home(posts) {
   var H = S.hero;
-  function btn(label, url, cls) { return label && url ? '<a class="btn' + (cls || '') + '" href="' + esc(url) + '">' + esc(label) + '</a>' : ''; }
+  function btn(label, url, cls) { return label && url ? '<a class="btn' + (cls || '') + '" href="' + esc(fixUrl(url)) + '">' + esc(label) + '</a>' : ''; }
   var body =
     '<section class="hero">' +
     '<canvas id="globe" aria-hidden="true"></canvas>' +
@@ -168,7 +187,7 @@ function home(posts) {
       '<div class="areas">' +
       areas.map(function (a, i) {
         var no = (i < 9 ? '0' : '') + (i + 1);
-        return '<a class="area reveal" href="' + esc(a.url || '/research/') + '"><span class="mono area-no">' + no + '</span><h3>' + esc(a.title || '') + '</h3><p class="mono area-en">' + esc(a.en || '') + '</p><p>' + esc(a.desc || '') + '</p></a>';
+        return '<a class="area reveal" href="' + esc(fixUrl(a.url || '/research/')) + '"><span class="mono area-no">' + no + '</span><h3>' + esc(a.title || '') + '</h3><p class="mono area-en">' + esc(a.en || '') + '</p><p>' + esc(a.desc || '') + '</p></a>';
       }).join('') +
       '</div></div></section>';
   }
@@ -316,9 +335,9 @@ write('index.html', home(posts));
 write('articles/index.html', articles(posts));
 posts.forEach(function (p, i) { write('posts/' + p.slug + '/index.html', postPage(p, i, posts)); });
 
-var pagesDir = path.join(ROOT, 'pages'), built = [];
-if (fs.existsSync(pagesDir)) {
-  fs.readdirSync(pagesDir).filter(function (f) { return /\.md$/i.test(f); }).forEach(function (f) {
+var built = [];
+{
+  pageFiles().forEach(function (f) {
     var s = slugOf(f);
     if (!s || s === 'index' || RESERVED.indexOf(s) >= 0) { console.warn('略過保留名稱的頁面：' + f); return; }
     built.push(docPage(f));
