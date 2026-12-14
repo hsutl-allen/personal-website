@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>徐子倫｜個人網站</title>
+<meta name="description" content="徐子倫的個人網站：佛光大學，擅長架設網站與電腦維修。">
+<style>
+  :root{
+    --bg:#fafaf8; --fg:#1f2328; --muted:#6b7280; --line:#e5e7eb;
+    --accent:#2f6f5e; --card:#ffffff;
+  }
+  @media (prefers-color-scheme: dark){
+    :root{ --bg:#141615; --fg:#e8eae9; --muted:#9aa19e; --line:#2a2e2c; --accent:#7cc4ad; --card:#1b1e1d; }
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{
+    font-family:"Noto Sans TC","PingFang TC","Microsoft JhengHei",system-ui,sans-serif;
+    background:var(--bg); color:var(--fg); line-height:1.75; font-size:17px;
+  }
+  .wrap{max-width:760px;margin:0 auto;padding:0 24px}
+  nav{position:sticky;top:0;background:color-mix(in srgb,var(--bg) 88%,transparent);
+      backdrop-filter:blur(8px);border-bottom:1px solid var(--line);z-index:10}
+  nav .wrap{display:flex;justify-content:space-between;align-items:center;height:60px}
+  nav .logo{font-weight:700;letter-spacing:.02em}
+  nav ul{display:flex;gap:22px;list-style:none}
+  nav a{color:var(--muted);text-decoration:none;font-size:15px}
+  nav a:hover{color:var(--accent)}
+  header{padding:96px 0 72px}
+  .hello{color:var(--accent);font-weight:600;margin-bottom:8px}
+  h1{font-size:clamp(36px,7vw,56px);line-height:1.15;margin-bottom:18px}
+  .lead{color:var(--muted);font-size:19px;max-width:34em}
+  .tags{display:flex;flex-wrap:wrap;gap:10px;margin-top:28px}
+  .tag{border:1px solid var(--line);border-radius:999px;padding:4px 14px;font-size:14px;color:var(--muted)}
+  section{padding:56px 0;border-top:1px solid var(--line)}
+  h2{font-size:14px;letter-spacing:.14em;text-transform:uppercase;color:var(--accent);margin-bottom:24px}
+  p+p{margin-top:14px}
+  .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:22px}
+  .card h3{font-size:18px;margin-bottom:6px}
+  .card p{color:var(--muted);font-size:15px}
+  .card .icon{font-size:24px;margin-bottom:10px}
+  .contact a{display:inline-flex;align-items:center;gap:8px;color:var(--fg);text-decoration:none;
+      border:1px solid var(--line);border-radius:10px;padding:10px 18px;margin:0 10px 10px 0}
+  .contact a:hover{border-color:var(--accent);color:var(--accent)}
+  footer{padding:40px 0 56px;color:var(--muted);font-size:14px;border-top:1px solid var(--line)}
+  @media (max-width:520px){ nav ul{gap:14px} }
+</style>
+</head>
+<body>
+<nav>
+  <div class="wrap">
+    <span class="logo">徐子倫</span>
+    <ul>
+      <li><a href="#about">關於我</a></li>
+      <li><a href="#work">作品</a></li>
+      <li><a href="#contact">聯絡</a></li>
+    </ul>
+  </div>
+</nav>
+
+<main class="wrap">
+  <header>
+    <p class="hello">哈囉，我是</p>
+    <h1>徐子倫</h1>
+    <p class="lead">佛光大學。喜歡動手解決問題，從架設網站到維修電腦都在行。</p>
+    <div class="tags">
+      <span class="tag">網站架設</span>
+      <span class="tag">電腦維修</span>
+      <span class="tag">佛光大學</span>
+    </div>
+  </header>
+
+  <section id="about">
+    <h2>關於我</h2>
+    <p>我是徐子倫，目前在佛光大學。平常除了課業之外，也累積了不少實作經驗：幫人把網站從無到有架起來，也處理過各種電腦軟硬體問題。</p>
+    <p>我相信好的技術就是讓別人用起來顺得「很順」，這也是我做每件事情的目標。</p>
+  </section>
+
+  <section id="work">
+    <h2>經歷與作品</h2>
+    <div class="grid">
+      <div class="card">
+        <div class="icon">🌐</div>
+        <h3>網站架設</h3>
+        <p>規劃、製作並部署網站，包含這個用 GitHub＋Cloudflare Pages 架設的個人網站。</p>
+      </div>
+      <div class="card">
+        <div class="icon">🛠️</div>
+        <h3>電腦維修</h3>
+        <p>硬體檢測與更換、系統重灌、軟體問題排除與效能調校。</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="contact" class="contact">
+    <h2>聯絡我</h2>
+    <p style="margin-bottom:20px">有網站或電腦相關的問題，歡迎找我聊聊。</p>
+    <a href="https://github.com/hsutl-allen" target="_blank" rel="noopener">GitHub · hsutl-allen</a>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">© <span id="y"></span> 徐子倫 · Hosted on Cloudflare Pages</div>
+</footer>
+<script>document.getElementById('y').textContent=new Date().getFullYear();</script>
+</body>
+</html>
