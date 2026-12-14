@@ -1,0 +1,50 @@
+{
+  "name": "ALLEN HSU 研究站",
+  "brand": "ALLEN HSU",
+  "brand_sub": "研究站",
+  "author": "徐子倫",
+  "school": "佛光大學",
+  "description": "ALLEN HSU 研究站：低軌道（LEO）衛星通訊、星系架構與軌道力學的研究筆記。由徐子倫於佛光大學建立。",
+  "github": "https://github.com/hsutl-allen",
+  "nav": [
+    { "label": "首頁", "url": "/" },
+    { "label": "研究主題", "url": "/research/" },
+    { "label": "文章", "url": "/articles/" },
+    { "label": "軌道計算器", "url": "/orbit/" },
+    { "label": "關於", "url": "/about/" }
+  ],
+  "login_label": "登入管理",
+  "hero": {
+    "kicker": "Low Earth Orbit Research Station",
+    "title1": "ALLEN HSU",
+    "title2": "研究站",
+    "lead": "追蹤 160 到 2,000 公里高空的那一層網路。這裡記錄低軌道（LEO）衛星通訊、星系架構與軌道力學的研究筆記。",
+    "button1_label": "閱讀研究文章 →",
+    "button1_url": "/articles/",
+    "button2_label": "開啟軌道計算器",
+    "button2_url": "/orbit/",
+    "location": "佛光大學 · 宜蘭"
+  },
+  "stats": [
+    { "value": "160–2,000", "unit": "km", "label": "低軌道的高度範圍" },
+    { "value": "≈ 7.7", "unit": "km/s", "label": "400 km 高度的軌道速度" },
+    { "value": "88–127", "unit": "min", "label": "繞地球一圈所需時間" },
+    { "value": "≈ 1.8", "unit": "ms", "label": "光從地面到正上方 550 km 衛星" }
+  ],
+  "areas_title": "研究主題",
+  "areas": [
+    { "title": "星系架構與軌道設計", "en": "Constellation Design", "desc": "軌道高度、傾角與軌道面數量如何決定覆蓋率與衛星數量。", "url": "/research/#s1" },
+    { "title": "星間鏈路與網路路由", "en": "Inter-Satellite Links", "desc": "雷射星間鏈路讓衛星在太空中轉送資料，形成移動的網狀網路。", "url": "/research/#s2" },
+    { "title": "都卜勒頻移與換手", "en": "Doppler & Handover", "desc": "衛星以每秒約 7.6 公里飛行，訊號頻率與連線對象不斷變化。", "url": "/research/#s3" },
+    { "title": "地面站與使用者終端", "en": "Ground Segment", "desc": "相位陣列天線以電子方式追蹤衛星，是平價終端的關鍵。", "url": "/research/#s4" },
+    { "title": "太空碎片與軌道永續", "en": "Space Sustainability", "desc": "大型星系時代，如何避免碰撞並讓退役衛星安全離軌。", "url": "/research/#s5" },
+    { "title": "應用場景", "en": "Applications", "desc": "偏遠地區連網、海事航空、災害應變與物聯網。", "url": "/research/#s6" }
+  ],
+  "lab_title": "即時遙測（模擬）",
+  "lab_text": "右側面板是一顆模擬衛星 SIM-1 的即時位置，以 550 km 圓軌道、53° 傾角，用克卜勒公式即時計算。想換成其他高度？打開軌道計算器，拖動滑桿就能看到週期、速度、覆蓋範圍和都卜勒頻移怎麼變化。",
+  "latest_title": "最新文章",
+  "cta_title": "寫下你的下一份研究紀錄",
+  "cta_text": "登入管理後台後就能新增文章、修改選單與各頁內容，儲存後約一分鐘自動更新網站。",
+  "cta_label": "＋ 新增文章",
+  "footer_text": "低軌道衛星通訊、星系架構與軌道力學的研究筆記。"
+}
