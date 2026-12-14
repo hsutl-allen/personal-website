@@ -50,7 +50,7 @@ collections:
         format: "YYYY-MM-DD"
         date_format: "YYYY-MM-DD"
         time_format: false
-        picker_utc: true
+        picker_utc: false
       - { label: 分類, name: category, widget: string, default: 研究筆記, hint: "例如：入門、通訊、技術、議題、站務、研究筆記" }
       - { label: 摘要, name: summary, widget: text, required: false, hint: 顯示在文章列表與搜尋結果，一兩句話即可。 }
       - { label: 封面圖片, name: cover, widget: image, required: false }
