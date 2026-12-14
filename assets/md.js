@@ -101,15 +101,35 @@
     return out.join('\n');
   }
 
+  function unquote(v) {
+    v = v.trim();
+    if (/^'[\s\S]*'$/.test(v)) return v.slice(1, -1).replace(/''/g, "'");
+    if (/^"[\s\S]*"$/.test(v)) { try { return JSON.parse(v); } catch (e) { return v.slice(1, -1); } }
+    return v;
+  }
+
+  /* 讀取文章開頭的 --- 設定區（支援後台寫入的引號與多行格式） */
   function front(src) {
-    var s = String(src || '').replace(/^﻿/, '');
+    var s = String(src || '');
+    if (s.charCodeAt(0) === 0xFEFF) s = s.slice(1);
     var m = s.match(/^---\r?\n([\s\S]*?)\r?\n---\r?\n?([\s\S]*)$/);
     var meta = {};
     if (!m) return { meta: meta, body: s };
-    m[1].split(/\r?\n/).forEach(function (line) {
-      var k = line.indexOf(':');
-      if (k > 0) meta[line.slice(0, k).trim()] = line.slice(k + 1).trim().replace(/^["']|["']$/g, '');
-    });
+    var lines = m[1].split(/\r?\n/);
+    for (var i = 0; i < lines.length; i++) {
+      var kv = lines[i].match(/^([A-Za-z0-9_-]+):\s*(.*)$/);
+      if (!kv) continue;
+      var v = kv[2];
+      if (/^[>|][+-]?$/.test(v.trim())) {
+        var fold = v.trim().charAt(0) === '>', buf = [];
+        while (i + 1 < lines.length && (/^\s+/.test(lines[i + 1]) || lines[i + 1] === '')) { i++; buf.push(lines[i].trim()); }
+        v = buf.join(fold ? ' ' : '\n').trim();
+      } else {
+        while (i + 1 < lines.length && /^\s+\S/.test(lines[i + 1])) { i++; v += ' ' + lines[i].trim(); }
+        v = unquote(v);
+      }
+      meta[kv[1]] = v;
+    }
     return { meta: meta, body: m[2] };
   }
 
