@@ -65,7 +65,7 @@ function header(current) {
     }).join('') +
     '<a class="nav-cta" href="/admin/">' + esc(S.login_label) + '</a>' +
     '</nav>' +
-    '<div class="utc mono" id="utc">UTC --:--:--</div>' +
+    '<div class="utc mono" id="utc" title="台灣時間（UTC+8）">台灣 --:--:--</div>' +
     '<button class="menu-btn" id="menu-btn" aria-label="開啟選單" aria-expanded="false" aria-controls="nav"><span></span><span></span><span></span></button>' +
     '</div></header>\n';
 }
