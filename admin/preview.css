@@ -1,0 +1,18 @@
+/* 後台右側預覽的樣式（接近網站文章頁） */
+body{background:#13233a;color:#dbe3ee;font-family:"Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif;font-size:17px;line-height:1.75;padding:28px 34px}
+h1,h2,h3,h4{color:#eef3fa;line-height:1.35}
+h1{font-size:32px;font-weight:900}
+h2{font-size:26px;margin-top:1.8em;padding-top:.4em;border-top:1px solid rgba(170,195,235,.16)}
+h3{font-size:20px}
+a{color:#5ee6ff}
+strong{color:#eef3fa}
+li::marker{color:#5ee6ff}
+blockquote{margin:1em 0;border-left:3px solid #ffb547;padding:6px 0 6px 18px;color:#a9b6ca;background:rgba(255,181,71,.06)}
+code{font-family:"JetBrains Mono",Menlo,monospace;font-size:.86em;background:rgba(94,230,255,.1);color:#5ee6ff;padding:2px 6px;border-radius:5px}
+pre{background:#0f1d31;border:1px solid rgba(170,195,235,.16);border-radius:10px;padding:16px;overflow:auto}
+pre code{background:none;color:#cfe}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{border-bottom:1px solid rgba(170,195,235,.16);padding:10px 12px;text-align:left}
+th{color:#5ee6ff;background:rgba(94,230,255,.05)}
+img{max-width:100%;border-radius:10px}
+hr{border:0;border-top:1px solid rgba(170,195,235,.3)}
