@@ -1,0 +1,147 @@
+# ALLEN HSU 研究站 · 管理後台設定（Decap CMS）
+backend:
+  name: github
+  repo: hsutl-allen/personal-website
+  branch: main
+  base_url: https://hsutl-allen.pages.dev
+  auth_endpoint: api/auth
+  commit_messages:
+    create: "新增{{collection}}：{{slug}}"
+    update: "更新{{collection}}：{{slug}}"
+    delete: "刪除{{collection}}：{{slug}}"
+    uploadMedia: "上傳圖片：{{path}}"
+    deleteMedia: "刪除圖片：{{path}}"
+
+site_url: https://hsutl-allen.pages.dev
+display_url: https://hsutl-allen.pages.dev
+logo_url: /admin/logo.svg
+locale: zh_Hant
+
+media_folder: images
+public_folder: /images
+
+collections:
+  - name: posts
+    label: 文章
+    label_singular: 文章
+    description: 研究文章。儲存後約一分鐘自動出現在網站上。
+    folder: posts
+    create: true
+    delete: true
+    extension: md
+    format: frontmatter
+    slug: "{{year}}-{{month}}-{{day}}-{{fields.slug}}"
+    summary: "{{date}}｜{{title}}"
+    sortable_fields: ["date", "title", "category"]
+    preview_path: "posts/{{filename}}/"
+    view_groups:
+      - label: 分類
+        field: category
+    fields:
+      - { label: 標題, name: title, widget: string }
+      - label: 網址代稱
+        name: slug
+        widget: string
+        hint: 只能用小寫英文、數字和連字號，例如 laser-isl。會成為文章網址的一部分，建立後不會再改變。
+        pattern: ["^[a-z0-9]+(-[a-z0-9]+)*$", "只能使用小寫英文、數字與連字號"]
+      - label: 日期
+        name: date
+        widget: datetime
+        format: "YYYY-MM-DD"
+        date_format: "YYYY-MM-DD"
+        time_format: false
+        picker_utc: true
+      - { label: 分類, name: category, widget: string, default: 研究筆記, hint: "例如：入門、通訊、技術、議題、站務、研究筆記" }
+      - { label: 摘要, name: summary, widget: text, required: false, hint: 顯示在文章列表與搜尋結果，一兩句話即可。 }
+      - { label: 封面圖片, name: cover, widget: image, required: false }
+      - { label: 先存成草稿（不公開）, name: draft, widget: boolean, default: false, required: false }
+      - { label: 內文, name: body, widget: markdown }
+
+  - name: pages
+    label: 頁面
+    label_singular: 頁面
+    description: 網站上的一般頁面（研究主題、關於……）。新增頁面後，記得到「網站設定 → 選單」加入連結。
+    folder: pages
+    create: true
+    delete: true
+    extension: md
+    format: frontmatter
+    slug: "{{fields.slug}}"
+    summary: "{{title}}（/{{slug}}/）"
+    preview_path: "{{filename}}/"
+    fields:
+      - { label: 頁面標題, name: title, widget: string }
+      - label: 網址代稱
+        name: slug
+        widget: string
+        hint: 頁面網址會是 /代稱/，例如 projects → /projects/。只能用小寫英文、數字和連字號。
+        pattern: ["^[a-z0-9]+(-[a-z0-9]+)*$", "只能使用小寫英文、數字與連字號"]
+      - { label: 頁首小標, name: kicker, widget: string, required: false, hint: "例如：[ Research ] Areas" }
+      - { label: 簡介, name: summary, widget: text, required: false }
+      - { label: 顯示左側目錄, name: toc, widget: boolean, default: true, required: false }
+      - { label: 內文, name: body, widget: markdown }
+
+  - name: settings
+    label: 網站設定
+    editor:
+      preview: false
+    files:
+      - name: site
+        label: 選單與首頁文字
+        file: data/site.json
+        format: json
+        fields:
+          - { label: 網站名稱, name: name, widget: string }
+          - { label: Logo 主文字, name: brand, widget: string }
+          - { label: Logo 副文字, name: brand_sub, widget: string }
+          - { label: 站長, name: author, widget: string }
+          - { label: 學校／單位, name: school, widget: string, required: false }
+          - { label: 網站描述（搜尋引擎用）, name: description, widget: text }
+          - { label: GitHub 連結, name: github, widget: string, required: false }
+          - label: 選單
+            name: nav
+            widget: list
+            summary: "{{fields.label}} → {{fields.url}}"
+            hint: 拖曳可以調整順序。內部頁面網址例如 /about/，外部網址請以 https:// 開頭。
+            fields:
+              - { label: 顯示文字, name: label, widget: string }
+              - { label: 網址, name: url, widget: string }
+          - { label: 選單右側按鈕文字, name: login_label, widget: string, default: 登入管理 }
+          - label: 首頁主視覺
+            name: hero
+            widget: object
+            fields:
+              - { label: 小標, name: kicker, widget: string, required: false }
+              - { label: 大標第一行, name: title1, widget: string }
+              - { label: 大標第二行（漸層字）, name: title2, widget: string }
+              - { label: 介紹文字, name: lead, widget: text }
+              - { label: 按鈕一文字, name: button1_label, widget: string, required: false }
+              - { label: 按鈕一網址, name: button1_url, widget: string, required: false }
+              - { label: 按鈕二文字, name: button2_label, widget: string, required: false }
+              - { label: 按鈕二網址, name: button2_url, widget: string, required: false }
+              - { label: 所在地, name: location, widget: string, required: false }
+          - label: 首頁數據列
+            name: stats
+            widget: list
+            summary: "{{fields.value}} {{fields.unit}}｜{{fields.label}}"
+            fields:
+              - { label: 數值, name: value, widget: string }
+              - { label: 單位, name: unit, widget: string, required: false }
+              - { label: 說明, name: label, widget: string }
+          - { label: 研究主題區塊標題, name: areas_title, widget: string, default: 研究主題 }
+          - label: 首頁研究主題卡片
+            name: areas
+            widget: list
+            summary: "{{fields.title}}"
+            fields:
+              - { label: 標題, name: title, widget: string }
+              - { label: 英文小標, name: en, widget: string, required: false }
+              - { label: 說明, name: desc, widget: text, required: false }
+              - { label: 連結網址, name: url, widget: string, required: false, hint: "例如 /research/#s1（第 1 個主題）" }
+          - { label: 遙測區塊標題, name: lab_title, widget: string }
+          - { label: 遙測區塊說明, name: lab_text, widget: text }
+          - { label: 最新文章區塊標題, name: latest_title, widget: string, default: 最新文章 }
+          - { label: 底部呼籲標題, name: cta_title, widget: string }
+          - { label: 底部呼籲說明, name: cta_text, widget: text }
+          - { label: 底部呼籲按鈕文字, name: cta_label, widget: string }
+          - { label: 頁尾簡介, name: footer_text, widget: text }
