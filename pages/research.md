@@ -1,5 +1,7 @@
 ---
 title: 研究主題
+slug: research
+kicker: "[ Research ] Areas"
 summary: ALLEN HSU 研究站關注的六個低軌道衛星研究方向，從星系設計、星間鏈路到太空永續。
 ---
 
