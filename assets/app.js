@@ -26,12 +26,12 @@
     $$('#nav a').forEach(function (a) { a.addEventListener('click', function () { document.body.classList.remove('menu-open'); }); });
   }
 
-  /* ---------- UTC 時鐘 ---------- */
+  /* ---------- 台灣時間時鐘（UTC+8） ---------- */
   var utc = $('#utc');
   function tickClock() {
     if (!utc) return;
-    var d = new Date();
-    utc.textContent = 'UTC ' + pad(d.getUTCHours()) + ':' + pad(d.getUTCMinutes()) + ':' + pad(d.getUTCSeconds());
+    var d = new Date(Date.now() + 8 * 3600000);
+    utc.textContent = '台灣 ' + pad(d.getUTCHours()) + ':' + pad(d.getUTCMinutes()) + ':' + pad(d.getUTCSeconds());
   }
   tickClock(); setInterval(tickClock, 1000);
 
