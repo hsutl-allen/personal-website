@@ -2,47 +2,32 @@
 
 低軌道（LEO）衛星研究網站，由徐子倫建立。網址：https://hsutl-allen.pages.dev
 
-## 發布新文章
+## 管理後台（需登入）
 
-**最簡單的方法：** 打開網站的「＋ 發布文章」頁面（/write/），寫好後按「發布到 GitHub」，在 GitHub 按 **Commit changes**，約一分鐘後上線。
+打開 https://hsutl-allen.pages.dev/admin/ ，按「使用 GitHub 登入」。只有對這個 GitHub 存放庫有寫入權限的帳號才能儲存變更。
 
-**直接在 GitHub 新增：** 在 posts 資料夾按 Add file → Create new file，檔名用「日期-英文代稱.md」，例如 2026-12-20-laser-isl.md，內容格式如下：
+登入後可以：
 
-    ---
-    title: 文章標題
-    date: 2026-12-20
-    category: 研究筆記
-    summary: 一兩句話的摘要
-    ---
+- **文章**：新增、編輯、刪除文章，上傳圖片，或先存成草稿。
+- **頁面**：修改「研究主題」「關於」等頁面，也可以新增頁面（網址為 /代稱/）。
+- **網站設定 → 選單與首頁文字**：增減或調整選單順序、修改首頁的標題、介紹、數據列、研究主題卡片與頁尾文字。
 
-    ## 小標題
-
-    內文用 Markdown 撰寫……
-
-- 想先存著不公開：在開頭加一行 draft: true
-- 想加封面圖：加一行 cover: 圖片網址
-- 圖片可以放在 images 資料夾，用 ![說明](/images/檔名.jpg) 引用
-
-## 修改網站內容
-
-| 想改的內容 | 檔案 |
-| --- | --- |
-| 研究主題頁 | pages/research.md |
-| 關於頁 | pages/about.md |
-| 首頁文字、選單、網站名稱 | build.js 開頭的 SITE、NAV、AREAS 與 home() |
-| 顏色與版面 | assets/style.css |
-| 動畫、計算器、發布頁功能 | assets/app.js |
+按「發布」後，後台會把變更存到 GitHub，Cloudflare 約一分鐘後自動更新網站。
 
 ## 檔案結構
 
-    build.js        建置程式（不需安裝套件）
-    assets/         樣式、前端程式、Markdown 轉換器
-    pages/          研究主題、關於頁
-    posts/          文章（每篇一個 .md 檔）
-    images/         圖片（可選）
+    build.js            建置程式（不需安裝套件）
+    data/site.json      選單與首頁文字（後台「網站設定」）
+    pages/              一般頁面（後台「頁面」），每個 .md 會變成 /檔名/
+    posts/              文章（後台「文章」），每篇一個 .md 檔
+    images/             上傳的圖片
+    assets/             樣式、前端程式、Markdown 轉換器
+    admin/              管理後台（Decap CMS）設定
+    functions/api/      GitHub 登入流程（Cloudflare Pages Functions）
 
 ## Cloudflare Pages 設定
 
 - 建置命令：node build.js
 - 輸出目錄：dist
+- 環境變數：GITHUB_CLIENT_ID、GITHUB_CLIENT_SECRET（GitHub OAuth App 的金鑰，登入功能需要）
 - 本機預覽：執行 node build.js 後打開 dist 資料夾
